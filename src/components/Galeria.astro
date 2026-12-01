@@ -1,5 +1,6 @@
 ---
 import galeria from '../data/galeria.json';
+import EscarchaNavidad from './EscarchaNavidad.astro';
 
 const { highlights, fotos } = galeria;
 const videoSrc = highlights.videoUrl ? encodeURI(highlights.videoUrl) : '';
@@ -13,7 +14,7 @@ const visible = Boolean(videoSrc) || fotos.length > 0;
       <div class="relative mx-auto max-w-[88rem] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div data-revelar>
           <p class="transmision">// MATCH HIGHLIGHTS</p>
-          <h2 id="galeria-titulo" class="mt-3 max-w-4xl font-titulo text-[clamp(2.4rem,7vw,5rem)] font-extrabold uppercase italic leading-[0.84] tracking-wide text-white">
+          <h2 id="galeria-titulo" class="titulo-navidad mt-3 max-w-4xl font-titulo text-[clamp(2.4rem,7vw,5rem)] font-extrabold uppercase italic leading-[0.84] tracking-wide">
             Galería y highlights
           </h2>
         </div>
@@ -27,6 +28,7 @@ const visible = Boolean(videoSrc) || fotos.length > 0;
                 <p class="highlight-texto">{highlights.subtitulo}</p>
               </div>
               <figure class="highlight-marco">
+                <EscarchaNavidad />
                 <video controls playsinline preload="metadata" src={videoSrc} aria-label={highlights.titulo}>
                   Tu navegador no puede reproducir este video.
                 </video>
@@ -42,7 +44,7 @@ const visible = Boolean(videoSrc) || fotos.length > 0;
                 <li data-revelar data-revelar-delay={index % 4 ? String(index * 40) : undefined}>
                   <button
                     type="button"
-                    class="group relative aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-[#141414] text-left shadow-none transition-shadow duration-300 hover:shadow-[0_0_25px_rgba(236,193,78,0.25)] focus-visible:shadow-[0_0_25px_rgba(236,193,78,0.25)]"
+                    class="foto-navidad group relative aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-[#141414] text-left shadow-none transition duration-300 hover:border-transparent hover:shadow-[0_0_30px_rgba(211,47,47,0.3)] focus-visible:border-transparent focus-visible:shadow-[0_0_30px_rgba(211,47,47,0.3)]"
                     data-galeria-abrir
                     data-src={encodeURI(foto.src)}
                     data-alt={foto.alt}
@@ -50,7 +52,7 @@ const visible = Boolean(videoSrc) || fotos.length > 0;
                     data-categoria={foto.categoria}
                     aria-label={`Ampliar: ${foto.titulo}. ${foto.alt}`}
                   >
-                    <span class="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[3px] bg-gradient-to-r from-[#D32F2F] via-[#ECC14E] to-[#1B5E20]" aria-hidden="true"></span>
+                    <EscarchaNavidad />
                     <img
                       src={encodeURI(foto.src)}
                       alt=""
@@ -197,8 +199,16 @@ const visible = Boolean(videoSrc) || fotos.length > 0;
     background: linear-gradient(90deg, #d32f2f, #ecc14e, #1b5e20);
   }
 
-  .highlight-marco:hover {
-    box-shadow: 0 0 25px rgba(236, 193, 78, 0.25);
+  .highlight-marco:hover,
+  .foto-navidad:hover,
+  .foto-navidad:focus-visible {
+    border-color: transparent;
+    background-image:
+      linear-gradient(#141414, #141414),
+      linear-gradient(90deg, #d32f2f, #ecc14e, #2e7d32);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 30px rgba(211, 47, 47, 0.3);
   }
 
   .highlight-marco video {

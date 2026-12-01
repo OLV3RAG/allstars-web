@@ -1,78 +1,107 @@
 ---
-const copos = Array.from({ length: 18 }, (_, indice) => ({
-  left: `${(indice * 37) % 100}%`,
-  delay: `${(indice * 0.47) % 8}s`,
-  duration: `${11 + (indice % 7)}s`,
-  size: `${2 + (indice % 4)}px`,
-  opacity: (0.5 + (indice % 4) * 0.08).toFixed(2),
-  drift: indice % 2 === 0 ? '10px' : '-12px',
+const fondo = Array.from({ length: 40 }, (_, indice) => ({
+  left: `${(indice * 17) % 100}%`,
+  delay: `${(indice * 0.37) % 12}s`,
+  duration: `${16 + (indice % 8)}s`,
+  size: `${3 + (indice % 5)}px`,
+  drift: indice % 2 === 0 ? '14px' : '-16px',
 }));
 
-const destellos = Array.from({ length: 10 }, (_, indice) => ({
-  left: `${(indice * 53 + 8) % 100}%`,
-  delay: `${(indice * 0.63) % 7}s`,
-  duration: `${9 + (indice % 5)}s`,
-  size: `${3 + (indice % 3)}px`,
-  opacity: (0.55 + (indice % 3) * 0.08).toFixed(2),
-  drift: indice % 2 === 0 ? '-8px' : '9px',
+const frente = Array.from({ length: 25 }, (_, indice) => ({
+  left: `${(indice * 29 + 4) % 100}%`,
+  delay: `${(indice * 0.41) % 9}s`,
+  duration: `${8 + (indice % 5)}s`,
+  size: `${10 + (indice % 4) * 4}px`,
+  drift: indice % 2 === 0 ? '34px' : '-38px',
 }));
 ---
 
 <div class="nieve pointer-events-none fixed inset-0 z-10 motion-reduce:hidden" aria-hidden="true">
-  {
-    copos.map((copo) => (
-      <span
-        class="copo"
-        style={`left:${copo.left};animation-delay:${copo.delay};animation-duration:${copo.duration};width:${copo.size};height:${copo.size};opacity:${copo.opacity};--x:${copo.drift}`}
-      />
-    ))
-  }
-  {
-    destellos.map((destello) => (
-      <span
-        class="destello"
-        style={`left:${destello.left};animation-delay:${destello.delay};animation-duration:${destello.duration};width:${destello.size};height:${destello.size};opacity:${destello.opacity};--x:${destello.drift}`}
-      />
-    ))
-  }
+  <div class="capa capa-fondo">
+    {
+      fondo.map((copo) => (
+        <span
+          class="copo"
+          style={`left:${copo.left};width:${copo.size};height:${copo.size};animation-delay:${copo.delay};animation-duration:${copo.duration};--x:${copo.drift}`}
+        />
+      ))
+    }
+  </div>
+  <div class="capa capa-frente">
+    {
+      frente.map((copo) => (
+        <span
+          class="cristal"
+          style={`left:${copo.left};width:${copo.size};height:${copo.size};animation-delay:${copo.delay};animation-duration:${copo.duration};--x:${copo.drift}`}
+        />
+      ))
+    }
+  </div>
 </div>
 
 <style>
-  .copo,
-  .destello {
+  .capa {
     position: absolute;
-    top: -0.75rem;
-    animation-name: snowfall;
+    inset: 0;
+  }
+
+  .capa-fondo {
+    opacity: 0.5;
+    filter: blur(1px);
+  }
+
+  .capa-frente {
+    opacity: 0.85;
+  }
+
+  .copo,
+  .cristal {
+    position: absolute;
+    top: -1rem;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
   }
 
   .copo {
     border-radius: 999px;
-    background: #f8fafc;
+    background: #ffffff;
+    animation-name: nevada-lejos;
   }
 
-  .destello {
-    background: #ecc14e;
-    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-    box-shadow: 0 0 6px rgb(236 193 78 / 0.65);
+  .cristal {
+    background: #ffffff;
+    -webkit-mask: var(--copo) center / contain no-repeat;
+    mask: var(--copo) center / contain no-repeat;
+    animation-name: nevada-cerca;
   }
 
-  @keyframes snowfall {
+  @keyframes nevada-lejos {
+    0% {
+      transform: translate3d(0, -8vh, 0);
+    }
+    50% {
+      transform: translate3d(var(--x), 52vh, 0);
+    }
+    100% {
+      transform: translate3d(calc(var(--x) * -0.4), 110vh, 0);
+    }
+  }
+
+  @keyframes nevada-cerca {
     0% {
       transform: translate3d(0, -12vh, 0);
     }
     25% {
-      transform: translate3d(var(--x), 28vh, 0);
+      transform: translate3d(var(--x), 24vh, 0);
     }
     50% {
-      transform: translate3d(calc(var(--x) * -0.45), 56vh, 0);
+      transform: translate3d(calc(var(--x) * -0.7), 52vh, 0);
     }
     75% {
-      transform: translate3d(var(--x), 82vh, 0);
+      transform: translate3d(var(--x), 78vh, 0);
     }
     100% {
-      transform: translate3d(calc(var(--x) * -0.2), 112vh, 0);
+      transform: translate3d(calc(var(--x) * -0.25), 112vh, 0);
     }
   }
 

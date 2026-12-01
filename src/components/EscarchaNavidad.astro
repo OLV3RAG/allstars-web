@@ -1,0 +1,66 @@
+<div class="escarcha" aria-hidden="true">
+  <svg class="nieve-acumulada" viewBox="0 0 360 42" preserveAspectRatio="none">
+    <path
+      fill="#FFFFFF"
+      d="M0 22C18 8 28 26 48 16C70 4 78 24 100 14C124 2 136 22 160 12C184 2 198 24 224 14C250 2 262 22 288 12C314 2 330 20 360 10V0H0Z"
+    ></path>
+    <path d="M22 20v14M46 16v9M314 14v12M338 18v8" fill="none" stroke="#F4FBFF" stroke-width="3" stroke-linecap="round"></path>
+  </svg>
+  <svg class="acebo" viewBox="0 0 46 40">
+    <path d="M8 28c8-16 10-16 16-2 6-14 8-14 16 2-8 2-10 8-16 4-6 4-8-2-16-4Z" fill="#1B5E20"></path>
+    <circle cx="18" cy="24" r="3.2" fill="#D32F2F"></circle>
+    <circle cx="28" cy="22" r="3.2" fill="#D32F2F"></circle>
+    <circle cx="23" cy="29" r="2.6" fill="#FFD54F"></circle>
+  </svg>
+  <svg class="baston" viewBox="0 0 28 48">
+    <path
+      d="M8 40V16a8 8 0 0 1 16 0"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="6"
+      stroke-linecap="round"
+    ></path>
+    <path
+      d="M8 40V16a8 8 0 0 1 16 0"
+      fill="none"
+      stroke="#D32F2F"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-dasharray="5 4"
+    ></path>
+  </svg>
+</div>
+
+<style>
+  .escarcha {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .nieve-acumulada {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 1.7rem;
+  }
+
+  .acebo {
+    position: absolute;
+    right: 0.3rem;
+    bottom: 0.25rem;
+    width: 1.55rem;
+    height: auto;
+  }
+
+  .baston {
+    position: absolute;
+    right: 1.85rem;
+    bottom: 0.2rem;
+    width: 0.85rem;
+    height: auto;
+  }
+</style>
