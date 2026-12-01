@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import escudo from '../../assets/logo/escudo.png';
 import { club } from '../data/club';
+import LucesNavidad from './LucesNavidad.astro';
 
 interface Props {
   mostrarRoster?: boolean;
@@ -37,6 +38,11 @@ const links = [
           densities={[1, 2]}
           class="relative z-[1] h-11 w-auto"
         />
+        <svg class="gorro-navidad" viewBox="0 0 32 28" aria-hidden="true">
+          <path d="M7 22.5C9 13 13.2 6.5 22 4.2c.4 3.2 1.4 5.6 5.4 6.6-2.8 1.6-5.2 2.6-6.6 7.7H7Z" fill="#D32F2F"></path>
+          <ellipse cx="14" cy="23.2" rx="10" ry="3" fill="#F8FAFC"></ellipse>
+          <circle cx="26.2" cy="8.2" r="3.1" fill="#F8FAFC"></circle>
+        </svg>
       </span>
       <span class="min-w-0">
         <span class="block font-titulo text-lg font-extrabold uppercase italic leading-none tracking-wide text-white">
@@ -102,6 +108,7 @@ const links = [
       </div>
     </details>
   </div>
+  <LucesNavidad />
 </header>
 
 <script>
@@ -160,10 +167,22 @@ const links = [
   }
 
   .insignia-marco {
+    position: relative;
     display: flex;
     flex: none;
+    overflow: visible;
     padding: 2px;
     background: linear-gradient(145deg, #ecc14e, rgb(255 255 255 / 0.12) 48%, #d29628);
+  }
+
+  .gorro-navidad {
+    position: absolute;
+    top: -0.15rem;
+    right: -0.38rem;
+    z-index: 2;
+    width: 1.15rem;
+    height: auto;
+    pointer-events: none;
   }
 
   .nav-link {

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import NieveBackground from '../components/NieveBackground.astro';
 import SplashScreen from '../components/SplashScreen.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -65,6 +66,7 @@ const { title = seo.title, description = seo.description, mostrarRoster = false,
     </script>
   </head>
   <body class="min-h-svh overflow-x-hidden bg-negro font-cuerpo text-white antialiased">
+    <NieveBackground />
     <SplashScreen />
     <a
       href="#contenido"

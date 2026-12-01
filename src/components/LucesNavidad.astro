@@ -1,0 +1,66 @@
+---
+const colores = ['#ECC14E', '#D32F2F', '#2E7D32', '#FFF6E0'];
+const focos = Array.from({ length: 28 }, (_, indice) => {
+  const x = 28 + indice * 50;
+  const y = 18 + Math.sin(indice * 0.62) * 5;
+  return {
+    x,
+    y,
+    color: colores[indice % colores.length],
+    delay: `${(indice % 4) * 0.4}s`,
+  };
+});
+const cable = focos.map((foco, indice) => `${indice === 0 ? 'M' : 'L'}${foco.x} ${foco.y - 10}`).join(' ');
+---
+
+<div class="guirnalda" aria-hidden="true">
+  <svg viewBox="0 0 1410 52" preserveAspectRatio="xMidYMid slice">
+    <path d={cable} fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round"></path>
+    {
+      focos.map((foco) => (
+        <g class="foco" style={`color:${foco.color};animation-delay:${foco.delay}`}>
+          <line x1={foco.x} y1={foco.y - 10} x2={foco.x} y2={foco.y - 1} stroke="#2a2a2a" stroke-width="1.4" />
+          <circle cx={foco.x} cy={foco.y + 4} r="6.5" fill="currentColor" opacity="0.28" />
+          <circle cx={foco.x} cy={foco.y + 4} r="3.6" fill="currentColor" />
+        </g>
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .guirnalda {
+    display: block;
+    height: 2.35rem;
+    overflow: hidden;
+    pointer-events: none;
+    background: #0a0a0a;
+  }
+
+  .guirnalda svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .foco {
+    animation: light-glow 1.8s ease-in-out infinite;
+  }
+
+  @keyframes light-glow {
+    0%,
+    100% {
+      opacity: 0.42;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foco {
+      animation: none;
+      opacity: 0.92;
+    }
+  }
+</style>

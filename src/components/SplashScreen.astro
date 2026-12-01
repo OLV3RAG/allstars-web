@@ -11,10 +11,27 @@ import { club } from '../data/club';
   <p class="sr-only" role="status">Cargando {club.nombre}</p>
   <div class="splash-campo" aria-hidden="true"></div>
   <div class="splash-marco" aria-hidden="true"></div>
+  <div class="splash-destellos" aria-hidden="true"></div>
 
   <div class="splash-contenido" aria-hidden="true">
     <div class="splash-halo"></div>
-    <div class="splash-escudo drop-shadow-[0_0_25px_rgba(236,193,78,0.4)]">
+    <div class="splash-escudo">
+      <svg class="corona" viewBox="0 0 220 220" aria-hidden="true">
+        <path
+          d="M38 126c18-46 38-70 72-78 34 8 54 32 72 78-22-18-46-28-72-28s-50 10-72 28Z"
+          fill="#1B5E20"
+        ></path>
+        <path
+          d="M46 118c16-34 34-54 64-62 30 8 48 28 64 62-20-12-40-18-64-18s-44 6-64 18Z"
+          fill="#2E7D32"
+        ></path>
+        <circle cx="58" cy="112" r="7" fill="#D32F2F"></circle>
+        <circle cx="92" cy="78" r="6" fill="#ECC14E"></circle>
+        <circle cx="128" cy="70" r="7" fill="#D32F2F"></circle>
+        <circle cx="164" cy="86" r="6" fill="#ECC14E"></circle>
+        <circle cx="186" cy="118" r="7" fill="#D32F2F"></circle>
+        <circle cx="110" cy="58" r="5" fill="#F8FAFC"></circle>
+      </svg>
       <Image
         src={escudo}
         alt=""
@@ -24,17 +41,14 @@ import { club } from '../data/club';
         loading="eager"
         decoding="sync"
         fetchpriority="high"
-        class="h-32 w-32 object-contain md:h-40 md:w-40"
+        class="splash-imagen"
       />
     </div>
 
-    <p class="splash-nombre font-titulo text-[clamp(2.7rem,8vw,4.75rem)] font-extrabold uppercase italic leading-[0.84]">
-      {club.nombre}
-    </p>
-    <p class="splash-ticker font-titulo">Chihuahua · Temporada 2026</p>
+    <p class="splash-fiesta font-titulo">FELICES FIESTAS · FAMILIA ALL STARS FC</p>
 
     <div class="mx-auto mt-4 h-1 w-48 overflow-hidden rounded-full bg-white/10">
-      <div class="splash-barra h-full w-full origin-left bg-gradient-to-r from-[#ECC14E] via-[#FFF3B0] to-[#D29628]"></div>
+      <div class="splash-barra h-full w-full origin-left bg-gradient-to-r from-[#D32F2F] via-[#ECC14E] to-[#1B5E20]"></div>
     </div>
 
     <p class="splash-pill font-titulo">
@@ -55,7 +69,7 @@ import { club } from '../data/club';
     }
 
     var reducida = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var duracion = reducida ? 320 : 1400;
+    var duracion = reducida ? 320 : 1900;
     var contador = splash.querySelector('[data-splash-contador]');
     var inicio = performance.now();
     var cerrado = false;
@@ -137,7 +151,8 @@ import { club } from '../data/club';
 
   .splash-campo,
   .splash-marco,
-  .splash-halo {
+  .splash-halo,
+  .splash-destellos {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -145,25 +160,24 @@ import { club } from '../data/club';
 
   .splash-campo {
     background:
-      radial-gradient(ellipse 46% 38% at 50% 42%, rgb(210 150 40 / 0.22), transparent 68%),
+      radial-gradient(ellipse 48% 40% at 50% 42%, rgb(211 47 47 / 0.28), transparent 68%),
+      radial-gradient(ellipse 34% 30% at 50% 48%, rgb(236 193 78 / 0.32), transparent 70%),
       #0a0a0a;
   }
 
-  .splash-campo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0.16;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 640'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Crect x='40' y='36' width='920' height='568'/%3E%3Cline x1='500' y1='36' x2='500' y2='604'/%3E%3Ccircle cx='500' cy='320' r='86'/%3E%3Crect x='40' y='168' width='150' height='304'/%3E%3Crect x='810' y='168' width='150' height='304'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: min(980px, 108vw) auto;
+  .splash-destellos {
+    opacity: 0.7;
+    background-image:
+      radial-gradient(circle, #f8fafc 0 1px, transparent 1.6px),
+      radial-gradient(circle, #ecc14e 0 1px, transparent 1.6px);
+    background-size: 140px 160px, 190px 210px;
+    background-position: 12% 18%, 78% 22%;
   }
 
   .splash-marco {
     background:
       linear-gradient(#ecc14e, #ecc14e) top / 100% 2px no-repeat,
-      linear-gradient(#d29628, #d29628) bottom / 100% 2px no-repeat;
+      linear-gradient(#d32f2f, #d32f2f) bottom / 100% 2px no-repeat;
     opacity: 0.85;
   }
 
@@ -180,58 +194,59 @@ import { club } from '../data/club';
 
   .splash-halo {
     inset: auto;
-    top: 8%;
+    top: 4%;
     left: 50%;
-    width: 16rem;
-    height: 16rem;
-    background: radial-gradient(circle, rgb(236 193 78 / 0.34), rgb(210 150 40 / 0.08) 42%, transparent 70%);
+    width: 18rem;
+    height: 18rem;
+    background: radial-gradient(circle, rgb(236 193 78 / 0.34), rgb(211 47 47 / 0.12) 42%, transparent 70%);
     transform: translateX(-50%);
   }
 
   .splash-escudo {
     position: relative;
     z-index: 1;
+    display: grid;
+    width: min(100%, 15rem);
+    place-items: center;
   }
 
-  .splash-nombre {
+  .corona {
+    position: absolute;
+    z-index: 0;
+    width: 118%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  .splash-imagen {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(100%, 8.5rem);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .splash-fiesta {
     margin: 1.15rem 0 0;
+    max-width: 22ch;
     background: linear-gradient(100deg, #d29628 0%, #ecc14e 36%, #fff3b0 50%, #ecc14e 64%, #d29628 100%);
+    background-size: 180% 100%;
     background-clip: text;
     color: transparent;
-    -webkit-background-clip: text;
-  }
-
-  .splash-ticker {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0.85rem 0 0;
-    color: rgb(255 255 255 / 0.72);
-    font-size: 0.68rem;
-    font-weight: 700;
+    font-size: clamp(1.7rem, 5.4vw, 2.8rem);
+    font-weight: 800;
     font-style: italic;
-    letter-spacing: 0.16em;
-    line-height: 1;
+    letter-spacing: 0.04em;
+    line-height: 0.9;
     text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .splash-ticker::before,
-  .splash-ticker::after {
-    content: '';
-    width: 1.4rem;
-    flex: none;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #ecc14e);
-  }
-
-  .splash-ticker::after {
-    background: linear-gradient(90deg, #ecc14e, transparent);
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 18px rgb(236 193 78 / 0.35));
   }
 
   .splash-barra {
     transform: scaleX(0);
-    animation: llenar-cancha 1.4s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+    animation: llenar-cancha 1.9s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
   }
 
   .splash-pill {
@@ -259,22 +274,21 @@ import { club } from '../data/club';
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .splash-escudo {
-      animation: shield-pulse 1.4s ease-in-out infinite;
+    .splash-fiesta {
+      animation: brillo-fiesta 1.9s ease-in-out;
     }
 
     .splash-halo {
-      animation: halo-splash 1.4s ease-in-out infinite;
+      animation: halo-splash 1.9s ease-in-out infinite;
     }
   }
 
-  @keyframes shield-pulse {
-    0%,
-    100% {
-      transform: scale(0.95);
+  @keyframes brillo-fiesta {
+    0% {
+      background-position: 100% 0;
     }
-    50% {
-      transform: scale(1.05);
+    100% {
+      background-position: 0 0;
     }
   }
 
@@ -293,6 +307,12 @@ import { club } from '../data/club';
   @keyframes llenar-cancha {
     to {
       transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .splash-fiesta {
+      filter: none;
     }
   }
 

@@ -1,0 +1,90 @@
+---
+const copos = Array.from({ length: 18 }, (_, indice) => ({
+  left: `${(indice * 37) % 100}%`,
+  delay: `${(indice * 0.47) % 8}s`,
+  duration: `${11 + (indice % 7)}s`,
+  size: `${2 + (indice % 4)}px`,
+  opacity: (0.5 + (indice % 4) * 0.08).toFixed(2),
+  drift: indice % 2 === 0 ? '10px' : '-12px',
+}));
+
+const destellos = Array.from({ length: 10 }, (_, indice) => ({
+  left: `${(indice * 53 + 8) % 100}%`,
+  delay: `${(indice * 0.63) % 7}s`,
+  duration: `${9 + (indice % 5)}s`,
+  size: `${3 + (indice % 3)}px`,
+  opacity: (0.55 + (indice % 3) * 0.08).toFixed(2),
+  drift: indice % 2 === 0 ? '-8px' : '9px',
+}));
+---
+
+<div class="nieve pointer-events-none fixed inset-0 z-10 motion-reduce:hidden" aria-hidden="true">
+  {
+    copos.map((copo) => (
+      <span
+        class="copo"
+        style={`left:${copo.left};animation-delay:${copo.delay};animation-duration:${copo.duration};width:${copo.size};height:${copo.size};opacity:${copo.opacity};--x:${copo.drift}`}
+      />
+    ))
+  }
+  {
+    destellos.map((destello) => (
+      <span
+        class="destello"
+        style={`left:${destello.left};animation-delay:${destello.delay};animation-duration:${destello.duration};width:${destello.size};height:${destello.size};opacity:${destello.opacity};--x:${destello.drift}`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .copo,
+  .destello {
+    position: absolute;
+    top: -0.75rem;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .copo {
+    border-radius: 999px;
+    background: #f8fafc;
+  }
+
+  .destello {
+    background: #ecc14e;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    box-shadow: 0 0 6px rgb(236 193 78 / 0.65);
+  }
+
+  @keyframes snowfall {
+    0% {
+      transform: translate3d(0, -12vh, 0);
+    }
+    25% {
+      transform: translate3d(var(--x), 28vh, 0);
+    }
+    50% {
+      transform: translate3d(calc(var(--x) * -0.45), 56vh, 0);
+    }
+    75% {
+      transform: translate3d(var(--x), 82vh, 0);
+    }
+    100% {
+      transform: translate3d(calc(var(--x) * -0.2), 112vh, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nieve {
+      display: none !important;
+    }
+  }
+
+  @media print {
+    .nieve {
+      display: none !important;
+    }
+  }
+</style>
