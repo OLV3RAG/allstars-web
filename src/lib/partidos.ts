@@ -1,12 +1,21 @@
 import partidosJson from '../data/partidos.json';
 
-export type CategoriaPartido = '2012' | '2013' | '2011-2012' | '2013-2014' | '2011 - 2012' | '2013 - 2014';
+export type CategoriaPartido =
+  | '2012'
+  | '2013'
+  | '2011-2012'
+  | '2013-2014'
+  | '2011 - 2012'
+  | '2013 - 2014'
+  | 'Libre Varonil'
+  | 'Categoría 2013';
 export type TipoPartido = 'resultado' | 'proximo' | 'finalizado';
 
 export interface Partido {
   id: string;
   categoria: CategoriaPartido;
   tipo: TipoPartido;
+  instancia?: string;
   rival: string;
   golesFavor?: number;
   golesContra?: number;
@@ -17,7 +26,16 @@ export interface Partido {
   estado?: string;
 }
 
-const categorias = new Set<CategoriaPartido>(['2012', '2013', '2011-2012', '2013-2014', '2011 - 2012', '2013 - 2014']);
+const categorias = new Set<CategoriaPartido>([
+  '2012',
+  '2013',
+  '2011-2012',
+  '2013-2014',
+  '2011 - 2012',
+  '2013 - 2014',
+  'Libre Varonil',
+  'Categoría 2013',
+]);
 const tipos = new Set<TipoPartido>(['resultado', 'proximo', 'finalizado']);
 
 function texto(valor: unknown) {
@@ -36,6 +54,7 @@ function esPartido(valor: unknown): valor is Partido {
   if (!categorias.has(partido.categoria) || !tipos.has(partido.tipo)) return false;
   if (typeof partido.esLocal !== 'boolean') return false;
   if (partido.estado !== undefined && !texto(partido.estado)) return false;
+  if (partido.instancia !== undefined && !texto(partido.instancia)) return false;
   if (partido.tipo === 'resultado') return goles(partido.golesFavor) && goles(partido.golesContra);
   return true;
 }

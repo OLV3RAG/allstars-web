@@ -1,23 +1,47 @@
 [
   {
+    "id": "match-2026-12-06-1",
+    "categoria": "Libre Varonil",
+    "instancia": "Semifinal · Copa Urban 2026",
+    "tipo": "proximo",
+    "rival": "PIMPIS",
+    "fecha": "Domingo 6 de Diciembre del 2026",
+    "hora": "10:00 AM",
+    "cancha": "Cerve 1",
+    "esLocal": true
+  },
+  {
+    "id": "match-2026-12-06-2",
+    "categoria": "Categoría 2013",
+    "instancia": "Semifinal · Copa Urban 2026",
+    "tipo": "proximo",
+    "rival": "DREAM TEAM 14",
+    "fecha": "Domingo 6 de Diciembre del 2026",
+    "hora": "12:00 PM",
+    "cancha": "Urban Norte",
+    "esLocal": true
+  },
+  {
     "id": "match-proximo-1",
     "categoria": "2013-2014",
-    "tipo": "proximo",
+    "tipo": "finalizado",
     "rival": "SAVAGE CUAUH",
-    "fecha": "Próxima Jornada",
+    "fecha": "Jornada Anterior",
     "hora": "9:50 AM",
     "cancha": "Cancha 1",
-    "esLocal": true
+    "esLocal": true,
+    "estado": "Marcador por confirmar"
   },
   {
     "id": "match-proximo-2",
     "categoria": "2011-2012",
-    "tipo": "proximo",
+    "tipo": "finalizado",
     "rival": "SAVAGE CUAUH 12",
-    "fecha": "Próxima Jornada",
+    "fecha": "Jornada Anterior",
     "hora": "10:40 AM",
     "cancha": "Cancha 1",
-    "esLocal": true
+    "esLocal": true,
+    "estado": "Marcador por confirmar"
   },
   {
     "id": "match-2026-10-31-1",
