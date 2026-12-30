@@ -1,0 +1,132 @@
+---
+---
+
+<section class="cuenta-regresiva" data-countdown aria-label="Cuenta regresiva a 2027">
+  <div class="cuenta-panel" data-countdown-timer>
+    <p class="cuenta-kicker font-titulo">Cuenta regresiva · Año Nuevo 2027</p>
+    <div class="cuenta-grid" role="timer" aria-live="polite">
+      <div class="cuenta-unidad">
+        <p class="cuenta-valor font-titulo" data-countdown-dias>00</p>
+        <p class="cuenta-etiqueta">Días</p>
+      </div>
+      <div class="cuenta-unidad">
+        <p class="cuenta-valor font-titulo" data-countdown-horas>00</p>
+        <p class="cuenta-etiqueta">Horas</p>
+      </div>
+      <div class="cuenta-unidad">
+        <p class="cuenta-valor font-titulo" data-countdown-minutos>00</p>
+        <p class="cuenta-etiqueta">Minutos</p>
+      </div>
+      <div class="cuenta-unidad">
+        <p class="cuenta-valor font-titulo" data-countdown-segundos>00</p>
+        <p class="cuenta-etiqueta">Segundos</p>
+      </div>
+    </div>
+  </div>
+  <p class="cuenta-banner font-titulo" data-countdown-banner>
+    ✨ ¡BIENVENIDO 2027! · FAMILIA ALL STARS FC ⚽
+  </p>
+</section>
+
+<script>
+  import { restanteHastaAnioNuevo } from '../utils/season';
+
+  const raiz = document.querySelector<HTMLElement>('[data-countdown]');
+  if (raiz) {
+    const dias = raiz.querySelector('[data-countdown-dias]');
+    const horas = raiz.querySelector('[data-countdown-horas]');
+    const minutos = raiz.querySelector('[data-countdown-minutos]');
+    const segundos = raiz.querySelector('[data-countdown-segundos]');
+
+    const pintar = (valor: number) => String(valor).padStart(2, '0');
+
+    const actualizar = () => {
+      const restante = restanteHastaAnioNuevo();
+      if (dias) dias.textContent = pintar(restante.dias);
+      if (horas) horas.textContent = pintar(restante.horas);
+      if (minutos) minutos.textContent = pintar(restante.minutos);
+      if (segundos) segundos.textContent = pintar(restante.segundos);
+    };
+
+    actualizar();
+    window.setInterval(actualizar, 1000);
+  }
+</script>
+
+<style>
+  .cuenta-regresiva {
+    position: relative;
+    z-index: 20;
+    padding: 0 1rem 1.25rem;
+  }
+
+  .cuenta-panel,
+  .cuenta-banner {
+    margin: 0 auto;
+    max-width: 40rem;
+    border: 1px solid rgb(236 193 78 / 0.3);
+    background: rgb(20 20 20 / 0.9);
+    color: #ecc14e;
+    text-align: center;
+    backdrop-filter: blur(12px);
+  }
+
+  .cuenta-panel {
+    padding: 0.9rem 0.85rem 1rem;
+  }
+
+  .cuenta-kicker {
+    margin: 0 0 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .cuenta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .cuenta-unidad {
+    border: 1px solid rgb(236 193 78 / 0.18);
+    background: rgb(10 10 10 / 0.72);
+    padding: 0.45rem 0.2rem 0.4rem;
+  }
+
+  .cuenta-valor {
+    margin: 0;
+    font-size: clamp(1.45rem, 6vw, 2.1rem);
+    font-weight: 800;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .cuenta-etiqueta {
+    margin: 0.28rem 0 0;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(247 231 206 / 0.82);
+  }
+
+  .cuenta-banner {
+    padding: 0.95rem 1rem;
+    font-size: clamp(0.92rem, 3.4vw, 1.2rem);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .cuenta-regresiva {
+      padding: 0 2.5rem 1.75rem;
+    }
+  }
+</style>

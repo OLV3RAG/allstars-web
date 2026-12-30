@@ -1,11 +1,13 @@
 ---
 import '../styles/global.css';
 import NieveBackground from '../components/NieveBackground.astro';
+import NewYearBackground from '../components/NewYearBackground.astro';
 import SplashScreen from '../components/SplashScreen.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { seo } from '../data/club';
+import { resolverTemporada } from '../utils/season';
 
 interface Props {
   title?: string;
@@ -16,13 +18,28 @@ interface Props {
 }
 
 const { title = seo.title, description = seo.description, mostrarRoster = false, mostrarPartidos = false, mostrarGaleria = false } = Astro.props;
+const temporadaBuild = resolverTemporada();
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-season={temporadaBuild}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        var preview = new URLSearchParams(location.search).get('preview');
+        var temporada =
+          preview === 'christmas' || preview === 'newyear' || preview === 'default'
+            ? preview
+            : Date.now() < Date.parse('2026-12-31T23:59:59-06:00')
+              ? 'christmas'
+              : Date.now() < Date.parse('2027-01-06T00:00:00-06:00')
+                ? 'newyear'
+                : 'default';
+        document.documentElement.setAttribute('data-season', temporada);
+      })();
+    </script>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0A0A0A" />
     <meta property="og:title" content={title} />
@@ -55,9 +72,10 @@ const { title = seo.title, description = seo.description, mostrarRoster = false,
     <script is:inline>
       (function () {
         var forzar = new URLSearchParams(location.search).get('splash') === '1';
+        var temporada = document.documentElement.getAttribute('data-season') || 'default';
         var visto = false;
         try {
-          visto = sessionStorage.getItem('allstars-splash') === '1';
+          visto = sessionStorage.getItem('allstars-splash-' + temporada) === '1';
         } catch (error) {
           visto = false;
         }
@@ -67,6 +85,7 @@ const { title = seo.title, description = seo.description, mostrarRoster = false,
   </head>
   <body class="min-h-svh overflow-x-hidden bg-negro font-cuerpo text-white antialiased">
     <NieveBackground />
+    <NewYearBackground />
     <SplashScreen />
     <a
       href="#contenido"
@@ -82,6 +101,8 @@ const { title = seo.title, description = seo.description, mostrarRoster = false,
     <WhatsAppFloat />
     <script>
       import { iniciarRevelados } from '../scripts/revelar';
+      import { iniciarTemporada } from '../scripts/temporada';
+      iniciarTemporada();
       iniciarRevelados();
     </script>
   </body>

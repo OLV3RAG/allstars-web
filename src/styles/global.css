@@ -17,6 +17,11 @@ html {
   --copo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 1.4 14.1 8.1 21.1 8.5 15.7 12.8 17.6 19.6 12 15.8 6.4 19.6 8.3 12.8 2.9 8.5 9.9 8.1Z'/%3E%3C/svg%3E");
 }
 
+html[data-season="newyear"],
+html[data-season="default"] {
+  scroll-padding-top: 5.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -266,5 +271,112 @@ footer {
   [data-hero][data-pagina-oculta] .halo-pulso {
     animation-play-state: paused;
   }
+}
+
+/* Temporadas: christmas conserva el diseño navideño; newyear y default ocultan esos adornos. */
+html:not([data-season="christmas"]) .nieve,
+html:not([data-season="christmas"]) .cenefa,
+html:not([data-season="christmas"]) .escarcha,
+html:not([data-season="christmas"]) .gorro-navidad,
+html:not([data-season="christmas"]) .hero-gorro,
+html:not([data-season="christmas"]) .hero-trineo,
+html:not([data-season="christmas"]) .hero-navidad,
+html:not([data-season="christmas"]) .manto-nieve,
+html:not([data-season="christmas"]) .splash-nieve,
+html:not([data-season="christmas"]) .splash-navidad,
+html:not([data-season="christmas"]) .guirnalda {
+  display: none !important;
+}
+
+html:not([data-season="newyear"]) .anio-nuevo-fondo,
+html:not([data-season="newyear"]) .hero-anio-nuevo,
+html:not([data-season="newyear"]) .splash-anio-nuevo,
+html:not([data-season="newyear"]) .footer-anio-nuevo,
+html:not([data-season="newyear"]) [data-countdown-banner] {
+  display: none !important;
+}
+
+html:not([data-season="christmas"]) .footer-navidad {
+  display: none !important;
+}
+
+html[data-season="default"] [data-countdown],
+html:not([data-season="christmas"]) [data-countdown-timer] {
+  display: none !important;
+}
+
+html[data-season="newyear"] [data-countdown-banner] {
+  display: block !important;
+}
+
+html:not([data-season="christmas"]) .splash-navidad,
+html:not([data-season="newyear"]) .splash-anio-nuevo,
+html:not([data-season="default"]) .splash-default {
+  display: none !important;
+}
+
+html:not([data-season="christmas"]) .titulo-navidad {
+  padding-inline: 0;
+  background: none;
+  color: #ffffff;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+}
+
+html:not([data-season="christmas"]) .titulo-navidad::before,
+html:not([data-season="christmas"]) .titulo-navidad::after,
+html:not([data-season="christmas"]) .con-copo::before,
+html:not([data-season="christmas"]) .transmision::after {
+  display: none;
+}
+
+html[data-season="newyear"] .titulo-navidad {
+  background-image: linear-gradient(90deg, #ecc14e 0%, #f7e7ce 46%, #ffd54f 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+html[data-season="newyear"] body {
+  background-color: #0a0a0a;
+}
+
+html[data-season="newyear"] .tarjeta,
+html[data-season="newyear"] .foto-navidad,
+html[data-season="newyear"] .highlight-marco {
+  border-color: rgb(236 193 78 / 0.38) !important;
+}
+
+html[data-season="newyear"] .tarjeta::after,
+html[data-season="newyear"] .highlight-marco::before {
+  background: linear-gradient(90deg, #d29628, #ecc14e, #f7e7ce, #ecc14e, #d29628) !important;
+}
+
+html[data-season="newyear"] .tarjeta:hover,
+html[data-season="newyear"] .tarjeta-resultado:hover,
+html[data-season="newyear"] .tarjeta-proximo:hover,
+html[data-season="newyear"] .tarjeta-concluido:hover,
+html[data-season="newyear"] .foto-navidad:hover,
+html[data-season="newyear"] .foto-navidad:focus-visible,
+html[data-season="newyear"] .highlight-marco:hover {
+  border-color: rgb(236 193 78 / 0.7) !important;
+  background-image: none !important;
+  box-shadow: 0 0 25px rgba(236, 193, 78, 0.28) !important;
+}
+
+html[data-season="default"] .tarjeta::after,
+html[data-season="default"] .highlight-marco::before {
+  background: linear-gradient(90deg, #d29628, #ecc14e, #fff3b0, #ecc14e, #d29628) !important;
+}
+
+html[data-season="default"] .tarjeta-resultado:hover,
+html[data-season="default"] .tarjeta-proximo:hover,
+html[data-season="default"] .tarjeta-concluido:hover,
+html[data-season="default"] .foto-navidad:hover,
+html[data-season="default"] .foto-navidad:focus-visible,
+html[data-season="default"] .highlight-marco:hover {
+  border-color: rgb(236 193 78 / 0.45) !important;
+  background-image: none !important;
+  box-shadow: 0 0 18px rgba(236, 193, 78, 0.16) !important;
 }
 

@@ -163,6 +163,23 @@ const links = [
     background: linear-gradient(90deg, #8a5a12, #d29628 18%, #ecc14e 42%, #fff6d2 50%, #ecc14e 58%, #d29628 82%, #8a5a12);
   }
 
+  :global(html[data-season="newyear"]) .site-header::after {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ecc14e, #f7e7ce, #ecc14e, transparent);
+    background-size: 200% 100%;
+  }
+
+  :global(html[data-season="default"]) .site-header::after {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d29628, #ecc14e, #d29628, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-season="newyear"]) .site-header::after {
+      animation: linea-neon 5.5s linear infinite;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .site-header-line {
       animation: linea-neon 5.5s linear infinite;

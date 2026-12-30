@@ -10,6 +10,7 @@ import Galeria from '../components/Galeria.astro';
 import Patrocinadores from '../components/Patrocinadores.astro';
 import Ubicacion from '../components/Ubicacion.astro';
 import Contacto from '../components/Contacto.astro';
+import Countdown2027 from '../components/Countdown2027.astro';
 import { jugadoresConRetrato, jugadoresPublicos } from '../lib/jugadores';
 import { partidosPublicos } from '../lib/partidos';
 import galeria from '../data/galeria.json';
@@ -22,6 +23,7 @@ const hayGaleria = galeria.fotos.length > 0 || Boolean(galeria.highlights.videoU
 
 <Base mostrarRoster={roster.length > 0} mostrarPartidos={partidos.length > 0} mostrarGaleria={hayGaleria}>
   <Hero jugadores={retratos} />
+  <Countdown2027 />
   <Club />
   {roster.length > 0 && <Roster jugadores={roster} />}
   <Entrenador />

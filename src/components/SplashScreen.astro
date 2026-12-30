@@ -9,32 +9,90 @@ import { club } from '../data/club';
   class="splash fixed inset-0 z-[80] bg-[#0A0A0A] text-white transition-opacity duration-700 ease-out"
 >
   <p class="sr-only" role="status">Cargando {club.nombre}</p>
-  <div class="splash-campo" aria-hidden="true"></div>
-  <div class="splash-marco" aria-hidden="true"></div>
-  <div class="splash-nieve" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
+
+  <div class="splash-navidad splash-capa">
+    <div class="splash-campo" aria-hidden="true"></div>
+    <div class="splash-marco" aria-hidden="true"></div>
+    <div class="splash-nieve" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="splash-contenido" aria-hidden="true">
+      <p class="splash-saludo font-titulo">¡FELIZ NAVIDAD!</p>
+      <div class="splash-halo"></div>
+      <div class="splash-escudo">
+        <svg class="estrella-gigante" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50,2 61,36 98,36 68,58 79,94 50,72 21,94 32,58 2,36 39,36" fill="#FFD54F"></polygon>
+        </svg>
+        <svg class="corona" viewBox="0 0 240 240" aria-hidden="true">
+          <path d="M40 132c16-58 42-86 80-96 38 10 64 38 80 96-24-22-50-34-80-34s-56 12-80 34Z" fill="#1B5E20"></path>
+          <path d="M168 150c22-8 36 10 18 24-16 12-28 2-18-24Z" fill="#D32F2F"></path>
+          <path d="M120 168c-22-6-34 14-14 26 18 10 30-4 14-26Z" fill="#D32F2F"></path>
+          <circle cx="120" cy="158" r="8" fill="#FFD54F"></circle>
+          <circle cx="62" cy="118" r="8" fill="#D32F2F"></circle>
+          <circle cx="86" cy="78" r="7" fill="#FFD54F"></circle>
+          <circle cx="154" cy="74" r="8" fill="#D32F2F"></circle>
+          <circle cx="184" cy="112" r="7" fill="#FFD54F"></circle>
+          <circle cx="70" cy="118" r="2.4" fill="#FFFFFF"></circle>
+          <circle cx="178" cy="108" r="2.4" fill="#FFFFFF"></circle>
+        </svg>
+        <Image
+          src={escudo}
+          alt=""
+          width={160}
+          height={169}
+          densities={[1, 2]}
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          class="splash-imagen"
+        />
+      </div>
+
+      <p class="splash-fiesta font-titulo">FAMILIA ALL STARS FC · TEMPORADA INVIERNO</p>
+
+      <div class="mx-auto mt-4 h-1 w-48 overflow-hidden rounded-full bg-white/10">
+        <div class="splash-barra h-full w-full origin-left bg-gradient-to-r from-[#D32F2F] via-[#ECC14E] to-[#1B5E20]"></div>
+      </div>
+
+      <p class="splash-pill font-titulo">
+        <span>Cargando cancha...</span>
+        <span class="splash-cuenta"><span data-splash-contador>0</span>%</span>
+      </p>
+    </div>
   </div>
 
-  <div class="splash-contenido" aria-hidden="true">
-    <p class="splash-saludo font-titulo">¡FELIZ NAVIDAD!</p>
-    <div class="splash-halo"></div>
-    <div class="splash-escudo">
-      <svg class="estrella-gigante" viewBox="0 0 100 100" aria-hidden="true">
-        <polygon points="50,2 61,36 98,36 68,58 79,94 50,72 21,94 32,58 2,36 39,36" fill="#FFD54F"></polygon>
-      </svg>
-      <svg class="corona" viewBox="0 0 240 240" aria-hidden="true">
-        <path d="M40 132c16-58 42-86 80-96 38 10 64 38 80 96-24-22-50-34-80-34s-56 12-80 34Z" fill="#1B5E20"></path>
-        <path d="M168 150c22-8 36 10 18 24-16 12-28 2-18-24Z" fill="#D32F2F"></path>
-        <path d="M120 168c-22-6-34 14-14 26 18 10 30-4 14-26Z" fill="#D32F2F"></path>
-        <circle cx="120" cy="158" r="8" fill="#FFD54F"></circle>
-        <circle cx="62" cy="118" r="8" fill="#D32F2F"></circle>
-        <circle cx="86" cy="78" r="7" fill="#FFD54F"></circle>
-        <circle cx="154" cy="74" r="8" fill="#D32F2F"></circle>
-        <circle cx="184" cy="112" r="7" fill="#FFD54F"></circle>
-        <circle cx="70" cy="118" r="2.4" fill="#FFFFFF"></circle>
-        <circle cx="178" cy="108" r="2.4" fill="#FFFFFF"></circle>
-      </svg>
+  <div class="splash-anio-nuevo splash-capa">
+    <div class="splash-ny-fondo" aria-hidden="true"></div>
+    <div class="splash-contenido" aria-hidden="true">
+      <p class="splash-ny-saludo font-titulo">¡FELIZ AÑO NUEVO 2027!</p>
+      <div class="splash-ny-escudo">
+        <span class="splash-ny-anillo"></span>
+        <span class="splash-ny-anillo splash-ny-anillo-b"></span>
+        <span class="splash-ny-destello splash-ny-d1"></span>
+        <span class="splash-ny-destello splash-ny-d2"></span>
+        <span class="splash-ny-destello splash-ny-d3"></span>
+        <span class="splash-ny-destello splash-ny-d4"></span>
+        <Image
+          src={escudo}
+          alt=""
+          width={160}
+          height={169}
+          densities={[1, 2]}
+          loading="eager"
+          decoding="sync"
+          class="splash-imagen"
+        />
+      </div>
+      <p class="splash-ny-lema font-titulo">POR MÁS GLORIA Y TRIUNFOS · ALL STARS FC</p>
+    </div>
+  </div>
+
+  <div class="splash-default splash-capa">
+    <div class="splash-default-fondo" aria-hidden="true"></div>
+    <div class="splash-contenido" aria-hidden="true">
+      <div class="splash-halo splash-halo-default"></div>
       <Image
         src={escudo}
         alt=""
@@ -43,21 +101,13 @@ import { club } from '../data/club';
         densities={[1, 2]}
         loading="eager"
         decoding="sync"
-        fetchpriority="high"
         class="splash-imagen"
       />
+      <p class="splash-default-nombre font-titulo">{club.nombre}</p>
+      <p class="splash-pill font-titulo">
+        <span>Cargando cancha...</span>
+      </p>
     </div>
-
-    <p class="splash-fiesta font-titulo">FAMILIA ALL STARS FC · TEMPORADA INVIERNO</p>
-
-    <div class="mx-auto mt-4 h-1 w-48 overflow-hidden rounded-full bg-white/10">
-      <div class="splash-barra h-full w-full origin-left bg-gradient-to-r from-[#D32F2F] via-[#ECC14E] to-[#1B5E20]"></div>
-    </div>
-
-    <p class="splash-pill font-titulo">
-      <span>Cargando cancha...</span>
-      <span class="splash-cuenta"><span data-splash-contador>0</span>%</span>
-    </p>
   </div>
 </div>
 
@@ -77,6 +127,7 @@ import { club } from '../data/club';
     var inicio = performance.now();
     var cerrado = false;
     var aislados = [];
+    var temporada = html.getAttribute('data-season') || 'default';
 
     function aislar() {
       if (cerrado) return;
@@ -126,7 +177,7 @@ import { club } from '../data/club';
       if (cerrado) return;
       cerrado = true;
       try {
-        sessionStorage.setItem('allstars-splash', '1');
+        sessionStorage.setItem('allstars-splash-' + temporada, '1');
       } catch (error) {
         /* sesión no disponible */
       }
@@ -152,10 +203,19 @@ import { club } from '../data/club';
     place-items: center;
   }
 
+  .splash-capa {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
   .splash-campo,
   .splash-marco,
   .splash-halo,
-  .splash-destellos {
+  .splash-destellos,
+  .splash-ny-fondo,
+  .splash-default-fondo {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -163,6 +223,15 @@ import { club } from '../data/club';
 
   .splash-campo {
     background: radial-gradient(circle at center, #1a0b0b 0%, #050505 100%);
+  }
+
+  .splash-ny-fondo {
+    background:
+      radial-gradient(circle at center, rgb(236 193 78 / 0.42) 0%, rgb(236 193 78 / 0.12) 28%, #0a0a0a 68%);
+  }
+
+  .splash-default-fondo {
+    background: radial-gradient(circle at center, #141414 0%, #0a0a0a 70%);
   }
 
   .splash-nieve {
@@ -207,15 +276,6 @@ import { club } from '../data/club';
     }
   }
 
-  .splash-destellos {
-    opacity: 0.7;
-    background-image:
-      radial-gradient(circle, #f8fafc 0 1px, transparent 1.6px),
-      radial-gradient(circle, #ecc14e 0 1px, transparent 1.6px);
-    background-size: 140px 160px, 190px 210px;
-    background-position: 12% 18%, 78% 22%;
-  }
-
   .splash-marco {
     background:
       linear-gradient(#ecc14e, #ecc14e) top / 100% 2px no-repeat,
@@ -244,6 +304,10 @@ import { club } from '../data/club';
     transform: translateX(-50%);
   }
 
+  .splash-halo-default {
+    background: radial-gradient(circle, rgb(236 193 78 / 0.28), transparent 70%);
+  }
+
   .splash-saludo,
   .splash-fiesta {
     margin: 0;
@@ -270,7 +334,44 @@ import { club } from '../data/club';
     letter-spacing: 0.04em;
   }
 
-  .splash-escudo {
+  .splash-ny-saludo,
+  .splash-ny-lema,
+  .splash-default-nombre {
+    margin: 0;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .splash-ny-saludo {
+    background: linear-gradient(100deg, #d29628 0%, #ecc14e 32%, #f8fafc 50%, #f7e7ce 68%, #ffd54f 100%);
+    background-size: 180% 100%;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(2.1rem, 7.4vw, 4.2rem);
+    letter-spacing: 0.04em;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 18px rgb(236 193 78 / 0.55));
+  }
+
+  .splash-ny-lema {
+    max-width: 22ch;
+    margin-top: 0.9rem;
+    color: #f7e7ce;
+    font-size: clamp(0.95rem, 3.2vw, 1.35rem);
+    letter-spacing: 0.12em;
+  }
+
+  .splash-default-nombre {
+    margin-top: 1rem;
+    color: #ecc14e;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    letter-spacing: 0.08em;
+  }
+
+  .splash-escudo,
+  .splash-ny-escudo {
     position: relative;
     z-index: 1;
     display: grid;
@@ -279,6 +380,40 @@ import { club } from '../data/club';
     margin-bottom: 0.35rem;
     place-items: center;
   }
+
+  .splash-ny-escudo {
+    width: 11.5rem;
+    height: 11.5rem;
+  }
+
+  .splash-ny-anillo {
+    position: absolute;
+    inset: 0.35rem;
+    border: 1.5px solid rgb(236 193 78 / 0.7);
+    border-radius: 999px;
+    box-shadow: 0 0 24px rgb(236 193 78 / 0.35);
+    pointer-events: none;
+  }
+
+  .splash-ny-anillo-b {
+    inset: -0.35rem;
+    border-color: rgb(247 231 206 / 0.4);
+  }
+
+  .splash-ny-destello {
+    position: absolute;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #f8fafc;
+    box-shadow: 0 0 10px #ecc14e;
+    pointer-events: none;
+  }
+
+  .splash-ny-d1 { top: 4%; left: 48%; }
+  .splash-ny-d2 { top: 46%; right: 2%; }
+  .splash-ny-d3 { bottom: 6%; left: 46%; }
+  .splash-ny-d4 { top: 48%; left: 2%; }
 
   .estrella-gigante {
     position: absolute;
@@ -343,7 +478,8 @@ import { club } from '../data/club';
 
   @media (prefers-reduced-motion: no-preference) {
     .splash-saludo,
-    .splash-fiesta {
+    .splash-fiesta,
+    .splash-ny-saludo {
       animation: brillo-fiesta 2.2s ease-in-out;
     }
 
@@ -351,8 +487,17 @@ import { club } from '../data/club';
       animation: estrella-splash 2.2s ease-in-out infinite;
     }
 
-    .splash-halo {
+    .splash-halo,
+    .splash-ny-anillo {
       animation: halo-splash 2.2s ease-in-out infinite;
+    }
+
+    .splash-ny-anillo {
+      animation-name: anillo-ny;
+    }
+
+    .splash-ny-destello {
+      animation: destello-ny 1.6s ease-in-out infinite;
     }
   }
 
@@ -389,6 +534,30 @@ import { club } from '../data/club';
     }
   }
 
+  @keyframes anillo-ny {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.94);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes destello-ny {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+  }
+
   @keyframes llenar-cancha {
     to {
       transform: scaleX(1);
@@ -396,8 +565,13 @@ import { club } from '../data/club';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .splash-fiesta {
+    .splash-fiesta,
+    .splash-ny-saludo {
       filter: none;
+    }
+
+    .splash-nieve {
+      display: none;
     }
   }
 

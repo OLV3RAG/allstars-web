@@ -1,0 +1,150 @@
+---
+const confeti = Array.from({ length: 28 }, (_, indice) => ({
+  left: `${(indice * 19 + 3) % 100}%`,
+  delay: `${(indice * 0.33) % 10}s`,
+  duration: `${9 + (indice % 6)}s`,
+  width: `${4 + (indice % 4)}px`,
+  height: `${8 + (indice % 5) * 2}px`,
+  drift: indice % 2 === 0 ? '18px' : '-22px',
+  tono: indice % 3 === 0 ? 'oro' : indice % 3 === 1 ? 'champagne' : 'luz',
+  giro: `${indice * 28}deg`,
+}));
+---
+
+<div class="anio-nuevo-fondo pointer-events-none fixed inset-0 z-10 motion-reduce:hidden" aria-hidden="true" data-newyear-fondo>
+  <div class="fuegos fuegos-izq">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="fuegos fuegos-der">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="confeti-capa">
+    {
+      confeti.map((pieza) => (
+        <span
+          class:list={['confeti', `confeti-${pieza.tono}`]}
+          style={`left:${pieza.left};width:${pieza.width};height:${pieza.height};animation-delay:${pieza.delay};animation-duration:${pieza.duration};--x:${pieza.drift};--giro:${pieza.giro}`}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .anio-nuevo-fondo {
+    overflow: hidden;
+  }
+
+  .confeti-capa {
+    position: absolute;
+    inset: 0;
+  }
+
+  .confeti {
+    position: absolute;
+    top: -1.2rem;
+    border-radius: 1px;
+    opacity: 0.88;
+    animation-name: confeti-caer;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .confeti-oro {
+    background: #ecc14e;
+  }
+
+  .confeti-champagne {
+    background: #f7e7ce;
+  }
+
+  .confeti-luz {
+    background: #f8fafc;
+  }
+
+  .fuegos {
+    position: absolute;
+    top: 4.5rem;
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .fuegos-izq {
+    left: 0.4rem;
+  }
+
+  .fuegos-der {
+    right: 0.4rem;
+  }
+
+  .fuegos span {
+    position: absolute;
+    inset: 18%;
+    border: 1.5px solid rgb(236 193 78 / 0.7);
+    border-radius: 999px;
+    opacity: 0;
+    animation: fuego-estallar 3.6s ease-out infinite;
+  }
+
+  .fuegos span:nth-child(2) {
+    inset: 8%;
+    border-color: rgb(247 231 206 / 0.55);
+    animation-delay: 0.45s;
+  }
+
+  .fuegos span:nth-child(3) {
+    inset: 28%;
+    border-color: rgb(248 250 252 / 0.5);
+    animation-delay: 0.9s;
+  }
+
+  .fuegos-der span {
+    animation-delay: 1.4s;
+  }
+
+  .fuegos-der span:nth-child(2) {
+    animation-delay: 1.85s;
+  }
+
+  .fuegos-der span:nth-child(3) {
+    animation-delay: 2.3s;
+  }
+
+  @keyframes confeti-caer {
+    0% {
+      transform: translate3d(0, -8vh, 0) rotate(var(--giro));
+    }
+    50% {
+      transform: translate3d(var(--x), 52vh, 0) rotate(calc(var(--giro) + 140deg));
+    }
+    100% {
+      transform: translate3d(calc(var(--x) * -0.35), 112vh, 0) rotate(calc(var(--giro) + 280deg));
+    }
+  }
+
+  @keyframes fuego-estallar {
+    0% {
+      opacity: 0;
+      transform: scale(0.28);
+    }
+    18% {
+      opacity: 0.85;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.18);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anio-nuevo-fondo {
+      display: none !important;
+    }
+  }
+
+  @media print {
+    .anio-nuevo-fondo {
+      display: none !important;
+    }
+  }
+</style>
